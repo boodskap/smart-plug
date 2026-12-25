@@ -8,15 +8,15 @@ part "Cable bar" {
   param squeeze = 0.5 mm in 0.2..1 mm "How much it squeezes the cables"
 
   // Presses the two leads onto the case's block
-  sketch plan on xy { outline = rect(33 mm, 6 mm, corner: 0.8 mm) }
+  sketch plan on xy { outline = rect(30.2 mm, 6 mm, corner: 0.8 mm) }
   bar = extrude(plan, 4.5 mm)
   sketch grooves_plan on xz(3 mm) {
-    coil = circle(d: case.coil_d, center: [-5 mm, 0 - squeeze])
-    clamp = circle(d: case.clamp_d, center: [6 mm, 0 - squeeze])
+    coil = circle(d: case.coil_d, center: [-3.7 mm, 0 - squeeze])
+    clamp = circle(d: case.clamp_d, center: [7.3 mm, 0 - squeeze])
   }
   grooves = cut(grooves_plan, depth: 6 mm)
-  screws = hole(bar.top, at: [[-13.2 mm, 0], [13.2 mm, 0]], d: 2.8 mm)
-  frame foot = place(bar.bottom, at: [-13.2 mm, 0])
+  screws = hole(bar.top, at: [[-12 mm, 0], [12 mm, 0]], d: 2.8 mm)
+  frame foot = place(bar.bottom, at: [-12 mm, 0])
   frame middle = place(origin: [0, 0, -0.1 mm], z: [0, 0, -1], x: [1, 0, 0])
   frame print_bed = place(bar.top, at: [0, 0])
 }

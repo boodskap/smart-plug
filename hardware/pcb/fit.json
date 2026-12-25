@@ -1,0 +1,16 @@
+{
+ "case": "../smart_plug.step",
+ "z": 4.5,
+ "ignore": [
+  "Controller and LoRa radio",
+  "Driver board",
+  "USB-C plug"
+ ],
+ "add": [
+  {
+   "name": "USB-C plug as it lies with this board",
+   "box": [12, 25, 7],
+   "at": [4.5, 81.5, 7.9]
+  }
+ ]
+}

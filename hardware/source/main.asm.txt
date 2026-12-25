@@ -26,16 +26,16 @@ assembly "Smart plug control unit" {
   joint cell_in = fixed(pack.cell_seat, cell.foot)
   joint charger_in = fixed(pack.board_seat, charger.foot)
   // The two radio boards lie on their side, with the USB socket toward the cable
-  frame radio_at = place(origin: [21.4 mm, 55.5 mm, 2.2 mm], z: [0, 0, 1], x: [0, -1, 0])
+  frame radio_at = place(origin: [7.5 mm, 55.5 mm, 2.2 mm], z: [0, 0, 1], x: [0, -1, 0])
   joint radio_in = fixed(radio_at, radio.foot)
   joint driver_in = fixed(case.board_seat, driver.foot)
   // The bar rests on the leads, a hair above the block
   joint bar_on = fixed(case.bar_seat, cable_bar.middle)
   // The charger's cable comes in at the top wall and plugs into the radio board
-  frame plug_at = place(origin: [24.4 mm, 66.5 mm, 11.1 mm], z: [0, 0, 1], x: [0, -1, 0])
+  frame plug_at = place(origin: [4.5 mm, 66.5 mm, 11.1 mm], z: [0, 0, 1], x: [0, -1, 0])
   joint plug_in = fixed(plug_at, plug.foot, same_way: true)
   // Bar that turns over the pack and holds it, also if the pack's own latch lets go
-  frame lock_at = place(origin: [4 mm, 45.8 mm, 23.6 mm], z: [0, 0, 1], x: [cos(turn), 0 - sin(turn), 0])
+  frame lock_at = place(origin: [-12 mm, 45.8 mm, 23.6 mm], z: [0, 0, 1], x: [cos(turn), 0 - sin(turn), 0])
   joint lock_on = fixed(lock_at, lock.seat, same_way: true)
   joint button_in = fixed(lid.button_seat, button.seat)
   joint light_in = fixed(lid.light_seat, light.seat, same_way: true)

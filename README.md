@@ -81,8 +81,8 @@ About **₹7,400** before delivery and without the electrician, if you have a sp
 | Transistor BC337 ([DNA Tech](https://www.dnatechindia.com/bc-337-npn-transistor.html)) | 5 |
 | Diode 1N4007, and a resettable fuse with 200 mA hold current | 15 (est.) |
 | Resistors: four of 1 kΩ, one each of 10, 100 and 120 kΩ and 1 MΩ. Capacitors: 100 nF ceramic, 10 µF. A green 3 mm LED | 30 (est.) |
-| Perforated board, 34 × 28 mm, and two 2-way 3.5 mm screw terminals | 50 (est.) |
-| Screws: 5 M2.5 × 8 mm pan head, 4 M2.5 × 8 mm countersunk, 1 M3 × 16 mm pan head | 40 (est.) |
+| Perforated board, 28 × 34 mm, and two 2-way 3.5 mm screw terminals | 50 (est.) |
+| Screws: 5 M2.5 × 8 mm pan head, 4 M2.5 × 8 mm countersunk, 1 M3 × 16 mm pan head. For the wall: 2 of 4 mm behind the pack and 2 countersunk of 3.5 mm beside the electronics, with plugs | 50 (est.) |
 | About 87 g of PETG filament | 100 (est.) |
 | Two-core round cable with an outer sheath, 2 × 0.5 mm², 300/500 V, up to 2 m, about 6 mm thick, for the relay | 60 (est.) |
 | Wire, heat-shrink tube, foam and mounting tape, small cable ties, epoxy | 100 (est.) |
@@ -124,7 +124,7 @@ PETG or ASA, 0.2 mm layers. Nothing needs supports, and the files already lie th
 
 [`smart_plug_plate.3mf`](hardware/smart_plug_plate.3mf) holds all six together, set to PETG, and [`smart_plug.step`](hardware/smart_plug.step) is for changing them in a CAD program. The pack is the same as in our other indoor sensors. **Do not print anything for the mains side.** Printing the parts is a good job for interns.
 
-**Do not use print files from before 25 December 2026, 17:30 UTC.** That pack shell had no holes for its cover's screws, and its latch and the case were weaker. You can tell the old set by its missing `pack_lock.stl`.
+**Use only this set, from 25 December 2026, 18:00 UTC or later.** In older sets the pack's cover could not be screwed on properly, and the case was weaker. The new lid has its button on the right and the turning bar left of the middle, as in the pictures above. Parts from an old and a new set do not fit together.
 
 ### Will it hold?
 
@@ -132,9 +132,9 @@ We simulated the printed parts in PETG at 40 °C, with a target of 2. The number
 
 | Load | Weakest part | Times |
 |---|---|---|
-| 5 kg pull at the lid | case | 2.4 |
-| 2 kg pull at the pack, bar closed | bar / case at the bar | 4.2 / 2.8 |
-| 2 kg pull at the pack, bar open | case at the latch / case at the tabs | 3.2 / 2.2 |
+| 5 kg pull at the lid | case | 4.1 |
+| 2 kg pull at the pack, bar closed | bar / case at the bar | 4.2 / 2.6 |
+| 2 kg pull at the pack, bar open | case at the latch / case at the tabs | 3.2 / 2.3 |
 
 These are estimates for one part each, not tests of a printed one. A poor print could break at about the load in the table. The pull on the lid and its screws, a hard pull on a cable, drops, wear and hotter places were not simulated.
 
@@ -192,6 +192,44 @@ The radio board uses D1 to D5 and D8 to D10, so leave those free. The BAT pads a
 - After a short circuit at the load, have the relay checked or replaced. Its contacts may have welded.
 - Local rules come first. Do the insulation, earth, polarity and RCCB tests that they require.
 
+## Circuit board
+
+![Top and bottom of the circuit board](docs/images/pcb.png)
+
+![The board with the radio boards on it](docs/images/pcb_assembled.png)
+
+This board replaces the driver board and the wires on our 5 V side. The radio boards are the same bought ones, and the program does not change. **There is no mains voltage on it, and none may ever be brought to it.** The mains side stays as described above.
+
+> [!IMPORTANT]
+> This board has been designed and checked on a computer only. Nobody has made or tested one. Have someone qualified review it before you order it.
+
+In [`hardware/pcb`](hardware/pcb): the KiCad 9 project, and in [`fabrication`](hardware/pcb/fabrication) the files to order it, the [schematic](hardware/pcb/fabrication/smart_plug_schematic.pdf), an [assembly drawing](hardware/pcb/fabrication/smart_plug_assembly_drawing.pdf) and the parts list.
+
+The parts list has everything on the board. You also need the matching plugs with wires (JST PH 2-pin, JST XH 3-pin and 4-pin) and three M2 × 5 mm screws.
+
+**Before you order,** measure your radio kit. The height of the LoRa board's sockets (8.5 mm), the thickness of both boards (1.2 mm) and the length of the pin tips are our estimates.
+
+**To order:** upload `smart_plug_gerbers.zip`. Two layers, 1.6 mm thick, lead-free finish. The board maker can also fit the small parts, with the parts list and the placement file.
+
+**To solder it:**
+
+1. The small flat parts first, if the maker has not fitted them. The stripe of the diode D1 points to the board's edge, as printed.
+2. A short stiff wire on each BAT pad under the XIAO, standing straight down. Put the XIAO on with these wires through the two inner holes, + to +, and its USB socket at the end marked USB. See that the wires touch nothing else, solder the pins and then the wires, and cut them short. **Here the D0 pin stays whole,** because this board does not join it to the radio board.
+3. The radio board, face down on two rows of 7 pins, with its button at the end marked BUTTON. The wrong way round puts the supply on the wrong pins. Then the plugs and the screw terminal. Cut everything under the board to 2 mm or less, and fit the antenna.
+4. With nothing connected, check with a meter that BAT+ and GND, 3V3 and GND, and 5V and GND are not joined.
+5. Power it from USB first, without the battery, and load the program. Check the battery lead's polarity with a meter. Unplug USB, and only then plug the battery in.
+
+| On the board | What goes there |
+|---|---|
+| BATTERY, 2-pin JST PH | Lead from the spring contacts in the case, + to + |
+| RELAY, screw terminal | Relay lead: A1+ and A2− |
+| CLAMP, 3-pin JST XH | The clamp's two cores on the outer pins, either way round. The middle pin stays empty |
+| LID, 4-pin JST XH | B and G: the button. L+ and L−: the light, with its long leg on L+. Its resistor is on the board |
+
+The plugs differ, so none fits in the wrong place. Leads bought ready-made often have + and − swapped, so go by the marks and not by the colours. A transistor protects the electronics if the battery is plugged in the wrong way round.
+
+**In the case:** it sits on the three round posts with three M2 × 5 mm screws. No longer ones, because the floor is thin. Put the two wall screws beside it in first. The driver board and the foam tape are not needed.
+
 ## Loading the firmware
 
 The program loads from the Arduino IDE over USB-C. **Fit the antenna before you power the radio, and keep both leads off the relay enclosure while you program:** a computer's USB port also gives the 5 V that let the relay switch.
@@ -206,16 +244,16 @@ The program loads from the Arduino IDE over USB-C. **Fit the antenna before you 
 
 ## Putting it together
 
-![Inside of the unit: the cable bar at the upper left, the driver board below it, the USB plug and the radio on the right, and the battery pack at the bottom](docs/images/inside.png)
+![Inside of the unit, wired by hand: the cable bar at the upper left, the driver board below it, the USB plug and the radio in the middle, and the battery pack at the bottom](docs/images/inside.png)
 
-Finish all soldering before the battery goes in.
+These steps are for the hand-wired unit. With the [circuit board](#circuit-board), leave out step 1 and follow its section in step 6. Finish all soldering before the battery goes in.
 
 1. Cut the XIAO's D0 pin and do the meter check, as described under [Wiring](#our-side-5-v). Then build the driver board: transistor, fuse, diode, resistors, capacitors and the two terminals, and wire it to the XIAO.
 2. Glue the spring half of the contacts into the case's tower, with its wires led out through the opening.
 3. Wire the pack: cell red to B+, black to B−, OUT+ and OUT− to the flat half of the contacts. If you change the cell's plug, do one wire at a time, keep the bare ends apart, and do not solder onto the cell itself.
 4. **Check with a meter that plus meets plus, and that the magnets attract, before you glue the pack's contacts.** Let this half find its place on the other one, and then glue it. Screw on the pack's cover, and charge the pack through its own USB-C socket until its light shows that it is full.
 5. Fit the button and the light into the lid. A drop of glue holds the light.
-6. Screw the case to the wall now, or mark its four holes: two are behind the pack, and two are between the driver board and the cable bar. Then stick the driver board and the radio to the floor with foam tape, the radio's USB socket toward the slot marked USB. Keep the antenna flat along the outer wall, away from the battery.
+6. Screw the case to the wall now, with all four screws: two are behind the pack, and two countersunk ones are at the left and right ends of the electronics. Fix the driver board with foam tape on the post and the rail under it, and the radio on the floor, the radio's USB socket toward the slot marked USB. Keep the antenna flat along the outer wall, away from the battery.
 7. Put the two leads through the holes marked RELAY and CLAMP. Screw the printed bar down on them, so that they cannot be pulled out. Put each on its own terminal, and check that you have not swapped them.
 8. Plug the charger's cable into the XIAO, lay it into the USB slot, and put a tight cable tie round it just inside the wall.
 9. Screw the lid on. Screw the turning bar onto it with the M3 × 16 screw, just tight enough that it still turns by hand but does not turn by itself.
@@ -308,6 +346,7 @@ The XIAO recharges the pack with about 100 mA. Charging the pack through its own
 It is meant as a starting point that a company can take further. **It must not be sold or installed for others as it is.**
 
 - **Test first:** everything electrical, in a proper laboratory: insulation between coil and mains with this wiring, heating at full load, thousands of switchings with real LED lamps and power supplies, contact welding, power dips, and radio interference. Then the clamp's accuracy, the radio's range and the battery.
+- **One board:** put a radio module with its own certificate straight onto the circuit board instead of the two bought boards.
 - **One closed unit:** a certified power supply, the relay and the radio in one flame-retardant housing with its own plug and shuttered socket, with the distances and materials that the standards ask for. This is a new electrical design, not a smaller version of this one.
 - **Measure properly:** an isolated energy-metering chip that reads voltage, current and power factor.
 - **See the contacts:** an isolated sensor on the switched side, a second relay in series that can still switch off when one sticks, a relay made for lamp surges, and a temperature sensor at the socket.
@@ -320,7 +359,7 @@ It is meant as a starting point that a company can take further. **It must not b
 |---|---|
 | [`firmware/smart_plug`](firmware/smart_plug) | The program. `switch_logic.h` decides when the load may be on, and `plug_power.h` works out the current and power. `sensor_node.h` and `sensor_link.h` are shared with other sensor products and come from the [receiver's repository](https://github.com/boodskap/lora-receiver) |
 | [`lorawan`](lorawan) | Payload formatter for The Things Stack and ChirpStack |
-| [`hardware`](hardware) | STL, 3MF and STEP files, and the source of the 3D model in `source` |
+| [`hardware`](hardware) | STL, 3MF and STEP files, the source of the 3D model in `source`, and the circuit board in `pcb` |
 | [`docs`](docs) | Wiring diagram and pictures |
 | [`tests`](tests) | Checks that need no hardware: `tests/run.sh` |
 

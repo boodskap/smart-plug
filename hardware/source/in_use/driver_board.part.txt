@@ -1,25 +1,25 @@
 partdown 3
 part "Driver board" {
   bought
-  designation "Perforated board 34 × 28 mm with one transistor, a resettable fuse, small parts and two 2-way 3.5 mm screw terminals, soldered by hand"
+  designation "Perforated board 28 × 34 mm with one transistor, a resettable fuse, small parts and two 2-way 3.5 mm screw terminals, soldered by hand"
   mass 8 g
   color "#2f7d4f"
   // rough: usual sizes of these parts, simplified
-  sketch plan on xy { outline = rect(34 mm, 28 mm) }
+  sketch plan on xy { outline = rect(28 mm, 34 mm) }
   board = extrude(plan, 1.6 mm)
   sketch terminals_plan on board.top {
-    relay = rect(7.2 mm, 7.2 mm, center: [-8 mm, 9.8 mm])
-    clamp = rect(7.2 mm, 7.2 mm, center: [6 mm, 9.8 mm])
+    relay = rect(7.2 mm, 7.2 mm, center: [-8 mm, 12.8 mm])
+    clamp = rect(7.2 mm, 7.2 mm, center: [6 mm, 12.8 mm])
   }
   terminals = extrude(terminals_plan, 8.6 mm)
-  screws = hole(terminals.top, at: [[-9.75 mm, 9.8 mm], [-6.25 mm, 9.8 mm], [4.25 mm, 9.8 mm], [7.75 mm, 9.8 mm]], d: 2.4 mm, depth: 2 mm)
+  screws = hole(terminals.top, at: [[-9.75 mm, 12.8 mm], [-6.25 mm, 12.8 mm], [4.25 mm, 12.8 mm], [7.75 mm, 12.8 mm]], d: 2.4 mm, depth: 2 mm)
   sketch transistor_plan on board.top { transistor = circle(d: 4.6 mm, center: [-9 mm, -2 mm]) }
   transistor = extrude(transistor_plan, 7 mm)
   sketch fuse_plan on board.top { fuse = slot(from: [-3 mm, -3 mm], to: [1 mm, -3 mm], width: 3 mm) }
   fuse = extrude(fuse_plan, 8 mm)
   sketch capacitor_plan on board.top { capacitor = circle(d: 5 mm, center: [9 mm, -2 mm]) }
   capacitor = extrude(capacitor_plan, 7 mm)
-  sketch small_plan on board.top { parts = repeat(rect(6.4 mm, 2.2 mm), at: [[-11 mm, -9 mm], [-2.5 mm, -9 mm], [6 mm, -9 mm], [12.5 mm, -12 mm]]) }
+  sketch small_plan on board.top { parts = repeat(rect(6.4 mm, 2.2 mm), at: [[-9.6 mm, -9 mm], [-0.6 mm, -9 mm], [8.4 mm, -9 mm], [8.4 mm, -13 mm]]) }
   small_parts = extrude(small_plan, 2.4 mm)
   frame foot = place(board.bottom, at: [0, 0])
 }

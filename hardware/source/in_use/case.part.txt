@@ -71,19 +71,22 @@ part "Case" {
   sketch wire_plan on xz(-16 mm) { way = rect(5 mm, 3 mm, center: [-28 mm, 3.5 mm]) }
   wire_way = cut(wire_plan, depth: 25.4 mm)
 
-  // Four wall screws: two behind the pack, and two between the driver board and the leads
+  // Two wall screws, hidden behind the pack, on a thicker floor
   sketch pack_pad_plan on pack_bay.floor { pad = rect(49 mm, 24 mm, center: [13 mm, 19.6 mm]) }
   pack_pad = extrude(pack_pad_plan, 2 mm)
   wall_screws = hole(pack_pad.top, at: [[-5 mm, 19.6 mm], [27 mm, 19.6 mm]], d: 4.5 mm)
-  sketch far_pad_plan on electronics_bay.floor { pad = rect(49 mm, 9.2 mm, center: [-10 mm, 85.6 mm]) }
-  far_pad = extrude(far_pad_plan, 3 mm)
-  far_screws = hole(far_pad.top, at: [[-28 mm, 85.4 mm], [-1 mm, 85.4 mm]], d: 4.5 mm)
+  // Two more wall screws, 3.5 mm countersunk, at the ends of the electronics bay
+  // why: with the two behind the pack alone, a pull at the lid's far edge cracked the floor in a simulation.
+  // Their heads stay below a circuit board, so put these screws in first
+  sketch end_pads_plan on electronics_bay.floor { pads = repeat(rect(7.4 mm, 17 mm), at: [[-36 mm, 26.2 mm + room], [36 mm, 26.2 mm + room]]) }
+  end_pads = extrude(end_pads_plan, 2.3 mm)
+  end_screws = hole(end_pads.top, at: [[-35.8 mm, 26.2 mm + room], [35.8 mm, 26.2 mm + room]], d: 4 mm, countersink_d: 7 mm)
 
   // Post for the screw that the pack's lock turns on
   // why: it is joined to the wall beside the pack, because a post that stands alone splits between its layers
-  sketch lock_post_plan on electronics_bay.floor { post = rect(11 mm, 9.4 mm, center: [4 mm, 45.7 mm]) }
+  sketch lock_post_plan on electronics_bay.floor { post = rect(11 mm, 9.4 mm, center: [-12 mm, 45.7 mm]) }
   lock_post = extrude(lock_post_plan, 19.6 mm)
-  lock_pilot = hole(lock_post.top, at: [[4 mm, 45.8 mm]], d: 2.6 mm, depth: 12 mm)
+  lock_pilot = hole(lock_post.top, at: [[-12 mm, 45.8 mm]], d: 2.6 mm, depth: 12 mm)
 
   // Posts for the lid's screws
   let posts = [[-36.2 mm, 44.4 mm], [36.2 mm, 44.4 mm], [-36.2 mm, 38 mm + room], [36.2 mm, 38 mm + room]]
@@ -99,28 +102,32 @@ part "Case" {
   coil_hole = hole(body.back, at: [[0 - coil_x, cable_z]], d: coil_d + 0.3 mm, depth: 4 mm)
   clamp_hole = hole(body.back, at: [[0 - clamp_x, cable_z]], d: clamp_d + 0.2 mm, depth: 4 mm)
   // Block that the leads are clamped on, so that a pull never reaches the terminals
-  sketch rest_plan on electronics_bay.floor { rest = rect(33 mm, 6 mm, center: [-16 mm, inner_y - 3.7 mm]) }
+  sketch rest_plan on electronics_bay.floor { rest = rect(30.2 mm, 6 mm, center: [-17.3 mm, inner_y - 3.7 mm]) }
   cable_rest = extrude(rest_plan, cable_z - wall)
   sketch grooves_plan on xz(7 mm - inner_y) {
     coil = circle(d: coil_d, center: [coil_x, cable_z])
     clamp = circle(d: clamp_d, center: [clamp_x, cable_z])
   }
   cable_grooves = cut(grooves_plan, depth: 7 mm)
-  bar_pilots = hole(cable_rest.top, at: [[-29.2 mm, inner_y - 3.7 mm], [-2.8 mm, inner_y - 3.7 mm]], d: 2.1 mm, depth: 5.5 mm)
-  // Two rails that keep the soldered side of the driver board off the floor
-  sketch rails_plan on electronics_bay.floor {
-    a = rect(34 mm, 3 mm, center: [-14 mm, 57 mm])
-    b = rect(34 mm, 3 mm, center: [-14 mm, 75 mm])
-  }
-  board_rails = extrude(rails_plan, 2 mm)
+  bar_pilots = hole(cable_rest.top, at: [[-29.3 mm, inner_y - 3.7 mm], [-5.3 mm, inner_y - 3.7 mm]], d: 2.1 mm, depth: 5.5 mm)
+  // Three posts for a circuit board, with M2 x 5 mm screws
+  sketch board_posts_plan on electronics_bay.floor { posts = repeat(circle(d: 5 mm), at: [[29.6 mm, 43.9 mm], [-21 mm, 43.9 mm], [-20.2 mm, 59.6 mm]]) }
+  board_posts = extrude(board_posts_plan, 2.5 mm)
+  board_pilots = hole(board_posts.top, at: [[29.6 mm, 43.9 mm], [-21 mm, 43.9 mm], [-20.2 mm, 59.6 mm]], d: 1.6 mm, depth: 3.8 mm)
+  // Recess for the long pins of the circuit board's screw terminal
+  sketch pin_recess_plan on electronics_bay.floor { recess = rect(8 mm, 4 mm, center: [-25.35 mm, 74.3 mm]) }
+  pin_recess = cut(pin_recess_plan, 0.8 mm)
+  // Rail that keeps the soldered side of a hand-wired driver board off the floor, together with the post before it
+  sketch rail_plan on electronics_bay.floor { rail = rect(26 mm, 3 mm, center: [-18 mm, 82.5 mm]) }
+  board_rail = extrude(rail_plan, 2.5 mm)
 
   // Way in for the charger's cable. It is open at the top, so that the cable is laid in with its plug on,
   // and the lid closes it. A cable tie just inside keeps it from being pulled out.
-  sketch usb_plan on xz(-(41.2 mm + room - 1 mm)) { slot = rect(usb_d, usb_d + 4 mm, center: [24.4 mm, 21.6 mm - usb_d + (usb_d + 4 mm) / 2], corner: 1 mm) }
+  sketch usb_plan on xz(-(41.2 mm + room - 1 mm)) { slot = rect(usb_d, usb_d + 4 mm, center: [4.5 mm, 21.6 mm - usb_d + (usb_d + 4 mm) / 2], corner: 1 mm) }
   usb_slot = cut(usb_plan, depth: 10 mm)
 
-  frame bar_seat = place(cable_rest.top, at: [-16 mm, inner_y - 3.7 mm])
-  frame board_seat = place(origin: [-14 mm, 66 mm, 4 mm], z: [0, 0, 1])
+  frame bar_seat = place(cable_rest.top, at: [-17.3 mm, inner_y - 3.7 mm])
+  frame board_seat = place(origin: [-18 mm, 68 mm, 4.5 mm], z: [0, 0, 1])
   frame home = place(origin: [0, 0, 0], z: [0, 0, 1])
   frame print_bed = place(body.bottom, at: [0, 0])
 }
