@@ -15,13 +15,17 @@
   "button": "red",
   "light": "green",
   "relay": "#6f8791",
-  "clamp": "#2f6fb0"
+  "clamp": "#2f6fb0",
+  "lock": "teal"
  },
  "exploded": {
   "rows": [
    [
     "button",
     "light"
+   ],
+   [
+    "lock"
    ],
    "lid",
    [
@@ -95,6 +99,10 @@
    "clamp": [
     "Clamp, in the mains box",
     "SCT-013-005"
+   ],
+   "lock": [
+    "Turning bar",
+    "printed, holds the pack"
    ]
   },
   "shift": {

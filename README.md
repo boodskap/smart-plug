@@ -4,9 +4,9 @@ A socket that you switch on and off over LoRa radio, from your home receiver's w
 
 | Closed | Battery pack tipped out |
 |---|---|
-| ![The closed unit: a red button, a green light and the words 5 V ONLY, NO MAINS INSIDE](docs/images/closed.png) | ![The battery pack tipped out of the case](docs/images/pack_out.png) |
+| ![The closed unit: a red button, a green light and the words 5 V ONLY, NO MAINS INSIDE](docs/images/closed.png) | ![The turning bar set aside and the battery pack tipped out of the case](docs/images/pack_out.png) |
 
-The printed unit is 83 × 101 × 24 mm. Its three cables are not drawn here.
+The printed unit is 85 × 101 × 24 mm, and 30 mm at the bar that holds the battery pack in. Its three cables are not drawn here.
 
 > [!CAUTION]
 > **This is an uncertified proof of concept that controls 230 V. Mains voltage can kill.** The program compiles and its logic is tested on a computer. Nothing has been printed, wired or run on real parts yet, and nobody has tested it for electrical safety.
@@ -46,7 +46,7 @@ Write **"MAX 2 A. NO HEATERS. SWITCHES BY ITSELF"** on the socket. A child or a 
 
 ![Exploded view of the control unit with every larger part named, and the relay module and the clamp beside it](docs/images/exploded.png)
 
-The enclosures are drawn open only to show what is in them. Opening them is an electrician's job, and their lids stay closed in use. The pictures are drawn from the 3D model. Small details on the bought parts are simplified, and the bought enclosures are only outlines. The antenna, the wires inside the unit, the spring contacts and the screws are not drawn.
+The enclosures are drawn open only to show what is in them. Opening them is an electrician's job, and their lids stay closed in use. The pictures are drawn from the 3D model. Small details on the bought parts are simplified, and the bought enclosures are only outlines. The turning bar is left out of the first picture. The antenna, the wires inside the unit, the spring contacts and the screws are not drawn.
 
 ### What happens when something fails
 
@@ -69,7 +69,7 @@ The unit switches off at 2.3 A only to spare the relay. **The breaker is what pr
 
 About **₹7,400** before delivery and without the electrician, if you have a spare phone charger and cable. Prices were on Indian shops' pages in December 2026, and those marked "est." are our estimates. The home receiver is separate and costs about ₹3,100. One receiver serves all your sensors.
 
-### The control unit, about ₹2,440
+### The control unit, about ₹2,450
 
 | Part | About ₹ |
 |---|---|
@@ -82,8 +82,8 @@ About **₹7,400** before delivery and without the electrician, if you have a sp
 | Diode 1N4007, and a resettable fuse with 200 mA hold current | 15 (est.) |
 | Resistors: four of 1 kΩ, one each of 10, 100 and 120 kΩ and 1 MΩ. Capacitors: 100 nF ceramic, 10 µF. A green 3 mm LED | 30 (est.) |
 | Perforated board, 34 × 28 mm, and two 2-way 3.5 mm screw terminals | 50 (est.) |
-| M2.5 × 8 mm screws: 5 pan head, 4 countersunk | 35 (est.) |
-| About 77 g of PETG filament | 90 (est.) |
+| Screws: 5 M2.5 × 8 mm pan head, 4 M2.5 × 8 mm countersunk, 1 M3 × 16 mm pan head | 40 (est.) |
+| About 87 g of PETG filament | 100 (est.) |
 | Two-core round cable with an outer sheath, 2 × 0.5 mm², 300/500 V, up to 2 m, about 6 mm thick, for the relay | 60 (est.) |
 | Wire, heat-shrink tube, foam and mounting tape, small cable ties, epoxy | 100 (est.) |
 | USB phone charger with a BIS mark, 5 V and at least 1 A, and a USB-C cable with a straight plug | have one, or 250 (est.) |
@@ -111,14 +111,32 @@ The circuit must already be behind a **30 mA earth-leakage switch** (RCCB). If i
 > [!TIP]
 > Measure the spring contacts, the boards, the cell and all three cables before you print. If yours differ, change `contact_l`, `contact_w`, `coil_d`, `clamp_d` and `usb_d` in [`case.part.txt`](hardware/source/case.part.txt), and `board_l` in [`pack.part.txt`](hardware/source/pack.part.txt). The pack is made for a cell of 50 × 34 × 10 mm and leaves about 2 mm above it, because these cells vary and swell a little with age. Do not press in a larger one.
 
-PETG or ASA, 4 walls, 0.2 mm layers. Nothing needs supports, and the files already lie the right way up. PLA is not a good choice, because the charger gets warm and the pack's latch bends often.
+PETG or ASA, 0.2 mm layers. Nothing needs supports, and the files already lie the right way up. PLA is not a good choice, because the charger gets warm and the pack's latch bends often.
 
-| File in [`hardware/stl`](hardware/stl) | Copies |
-|---|---|
-| `case.stl`, `lid.stl`, `cable_bar.stl` | 1 each |
-| `pack_shell.stl`, `pack_cover.stl` | 1 each |
+| File in [`hardware/stl`](hardware/stl) | Copies | Walls | Infill |
+|---|---|---|---|
+| `case.stl` | 1 | 6 | 50 % |
+| `lid.stl` | 1 | 4 | 30 % |
+| `cable_bar.stl` | 1 | 4 | 100 % |
+| `pack_shell.stl` | 1 | 4 | 30 % |
+| `pack_cover.stl` | 1 | 4 | 60 % |
+| `pack_lock.stl`, the turning bar | 1 | 4 | 60 % |
 
-[`smart_plug_plate.3mf`](hardware/smart_plug_plate.3mf) holds all five together, set to PETG, and [`smart_plug.step`](hardware/smart_plug.step) is for changing them in a CAD program. The pack is the same as in our other indoor sensors. **Do not print anything for the mains side.** Printing the parts is a good job for interns.
+[`smart_plug_plate.3mf`](hardware/smart_plug_plate.3mf) holds all six together, set to PETG, and [`smart_plug.step`](hardware/smart_plug.step) is for changing them in a CAD program. The pack is the same as in our other indoor sensors. **Do not print anything for the mains side.** Printing the parts is a good job for interns.
+
+**Do not use print files from before 25 December 2026, 17:30 UTC.** That pack shell had no holes for its cover's screws, and its latch and the case were weaker. You can tell the old set by its missing `pack_lock.stl`.
+
+### Will it hold?
+
+We simulated the printed parts in PETG at 40 °C, with a target of 2. The number says how many times the load a part would carry before it gives way.
+
+| Load | Weakest part | Times |
+|---|---|---|
+| 5 kg pull at the lid | case | 2.4 |
+| 2 kg pull at the pack, bar closed | bar / case at the bar | 4.2 / 2.8 |
+| 2 kg pull at the pack, bar open | case at the latch / case at the tabs | 3.2 / 2.2 |
+
+These are estimates for one part each, not tests of a printed one. A poor print could break at about the load in the table. The pull on the lid and its screws, a hard pull on a cable, drops, wear and hotter places were not simulated.
 
 ## Wiring
 
@@ -197,12 +215,13 @@ Finish all soldering before the battery goes in.
 3. Wire the pack: cell red to B+, black to B−, OUT+ and OUT− to the flat half of the contacts. If you change the cell's plug, do one wire at a time, keep the bare ends apart, and do not solder onto the cell itself.
 4. **Check with a meter that plus meets plus, and that the magnets attract, before you glue the pack's contacts.** Let this half find its place on the other one, and then glue it. Screw on the pack's cover, and charge the pack through its own USB-C socket until its light shows that it is full.
 5. Fit the button and the light into the lid. A drop of glue holds the light.
-6. Stick the driver board and the radio to the floor with foam tape, the radio's USB socket toward the slot marked USB. Keep the antenna flat along the outer wall, away from the battery.
+6. Screw the case to the wall now, or mark its four holes: two are behind the pack, and two are between the driver board and the cable bar. Then stick the driver board and the radio to the floor with foam tape, the radio's USB socket toward the slot marked USB. Keep the antenna flat along the outer wall, away from the battery.
 7. Put the two leads through the holes marked RELAY and CLAMP. Screw the printed bar down on them, so that they cannot be pulled out. Put each on its own terminal, and check that you have not swapped them.
 8. Plug the charger's cable into the XIAO, lay it into the USB slot, and put a tight cable tie round it just inside the wall.
-9. Screw the lid on. Put the pack's two tabs into the slots, and press the other end down until it clicks.
+9. Screw the lid on. Screw the turning bar onto it with the M3 × 16 screw, just tight enough that it still turns by hand but does not turn by itself.
+10. Turn the bar aside. Put the pack's two tabs into the slots, and press the other end down until it clicks. **Then turn the bar over the pack.**
 
-Two screws through the back, behind the pack, hold it on the wall. Keep it indoors, dry, and away from small children: the pack, the cables and small screws are within their reach otherwise.
+Use all four wall screws. Keep it indoors, dry, and away from small children: the pack, the cables and small screws are within their reach otherwise.
 
 ### Table test, with no mains anywhere
 
@@ -265,7 +284,7 @@ After a power cut, an order that was already waiting is refused here too.
 
 The charger does the work, and the battery only waits. Without the charger the socket is always off, and the battery only keeps the reports going, for **some weeks** by a rough estimate. That is not measured.
 
-The XIAO recharges the pack with about 100 mA. Charging the pack through its own USB-C socket, on any phone charger, is faster. Take it out for that: press the button at the pack's end toward the pack, and lift that end. To put it back, tabs in first, then press the other end down until it clicks.
+The XIAO recharges the pack with about 100 mA. Charging the pack through its own USB-C socket, on any phone charger, is faster. Take it out for that: turn the bar aside, press the button at the pack's end toward the pack, and lift that end. To put it back, tabs in first, then press the other end down until it clicks, and turn the bar over it.
 
 > [!WARNING]
 > - Charge the pack where you can see it, on a hard surface, at room temperature, and never beside a gas cylinder. Its charger board gets warm, so keep the slots open.

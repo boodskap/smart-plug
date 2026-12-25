@@ -13,13 +13,15 @@ part "Lid" {
   far_corners = fillet(edges(plate.back, plate.left + plate.right), 5 mm)
   soft = chamfer(edges(plate.top, plate.sides + far_corners), 0.6 mm)
   screws = hole(plate.top, at: [[-36.2 mm, 44.4 mm], [36.2 mm, 44.4 mm], [-36.2 mm, 38 mm + room], [36.2 mm, 38 mm + room]], d: 2.8 mm, countersink_d: 5 mm)
+  // The screw of the pack's lock goes through here into the case
+  lock_hole = hole(plate.top, at: [[4 mm, 45.8 mm]], d: 3.3 mm)
   // Hole for the button, and one for the light that is on while the relay's coil has power
   button_hole = hole(plate.top, at: [[10 mm, 80 mm]], d: 7.2 mm)
   light_hole = hole(plate.top, at: [[10 mm, 68 mm]], d: 3.2 mm)
   // What the button does, which lead is which, and a reminder that no mains belongs in here
   sketch words_plan on plate.top {
-    only = text("5 V ONLY", height: 6 mm, font: bold, at: [-14 mm, 58 mm], align: center)
-    mains = text("NO MAINS INSIDE", height: 2.8 mm, font: bold, at: [-14 mm, 52 mm], align: center)
+    only = text("5 V ONLY", height: 5.4 mm, font: bold, at: [-14 mm, 59.6 mm], align: center)
+    mains = text("NO MAINS INSIDE", height: 2.8 mm, font: bold, at: [-14 mm, 54.2 mm], align: center)
     onoff = text("ON / OFF", height: 3.2 mm, font: bold, at: [4 mm, 78.4 mm], align: right)
     light = text("ON", height: 3.2 mm, font: bold, at: [6 mm, 66.4 mm], align: right)
     relay = text("RELAY", height: 2.8 mm, font: bold, at: [-23 mm, 91.5 mm], align: center)
