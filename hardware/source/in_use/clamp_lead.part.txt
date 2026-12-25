@@ -1,0 +1,6 @@
+partdown 3
+part "Clamp lead" {
+  bought
+  mass 50 g
+  lead = tube(along: [[40 mm, -8 mm, 86 mm], [40 mm, -8 mm, 139 mm], [218 mm, -8 mm, 139 mm], [218 mm, -30 mm, 139 mm], [275 mm, -30 mm, 139 mm], [275 mm, -36 mm, 86 mm], [285 mm, -36 mm, 86 mm]], d: 4.2 mm, bend: 5 mm)
+}

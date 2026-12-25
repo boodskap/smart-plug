@@ -1,0 +1,6 @@
+partdown 3
+part "Earth wire" {
+  bought
+  mass 50 g
+  through = tube(along: [[144 mm, -36 mm, -44 mm], [144 mm, -36 mm, -39 mm], [374 mm, -36 mm, -39 mm], [374 mm, -36 mm, 98 mm], [440 mm, -36 mm, 98 mm]], d: 4 mm, bend: 4 mm)
+}

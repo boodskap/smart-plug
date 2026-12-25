@@ -1,0 +1,10 @@
+partdown 3
+part "Breaker" {
+  bought
+  mass 100 g
+  sketch plan on xz { outline = rect(18 mm, 80 mm, center: [0, 55 mm], corner: 1 mm) }
+  body = extrude(plan, 44 mm)
+  sketch nose_plan on xz(44 mm) { nose = rect(18 mm, 45 mm, center: [0, 55 mm], corner: 1 mm) }
+  nose = extrude(nose_plan, 16 mm)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

@@ -1,0 +1,8 @@
+partdown 3
+part "Breaker switch" {
+  bought
+  mass 5 g
+  sketch plan on xz(60 mm) { outline = rect(9 mm, 11 mm, center: [0, 60 mm], corner: 1 mm) }
+  body = extrude(plan, 6 mm)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

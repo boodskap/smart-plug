@@ -1,0 +1,7 @@
+partdown 3
+part "Neutral wire" {
+  bought
+  mass 50 g
+  supply = tube(along: [[133 mm, -36 mm, -44 mm], [133 mm, -36 mm, 115 mm], [173 mm, -36 mm, 115 mm], [173 mm, -36 mm, 94 mm]], d: 4 mm, bend: 4 mm)
+  to_load = tube(along: [[173 mm, -36 mm, 16 mm], [173 mm, -36 mm, -28 mm], [352 mm, -36 mm, -28 mm], [352 mm, -36 mm, 108 mm], [440 mm, -36 mm, 108 mm]], d: 4 mm, bend: 4 mm)
+}

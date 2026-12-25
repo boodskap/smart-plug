@@ -1,0 +1,108 @@
+{
+ "model": "model.json",
+ "out": "out",
+ "hide": [
+  "plug"
+ ],
+ "looks": {
+  "pack": "blue",
+  "cover": "blue",
+  "cell": "lipo",
+  "charger": "board",
+  "radio": "xiao_radio",
+  "driver": "pcb",
+  "cable_bar": "teal",
+  "button": "red",
+  "light": "green",
+  "relay": "#6f8791",
+  "clamp": "#2f6fb0"
+ },
+ "exploded": {
+  "rows": [
+   [
+    "button",
+    "light"
+   ],
+   "lid",
+   [
+    "cable_bar",
+    "radio"
+   ],
+   [
+    "driver"
+   ],
+   "pack",
+   [
+    "charger",
+    "cell"
+   ],
+   "cover",
+   "case",
+   [
+    "relay",
+    "clamp"
+   ]
+  ],
+  "labels": {
+   "button": [
+    "On and off button",
+    "PBS-110, 7 mm thread"
+   ],
+   "light": [
+    "Light",
+    "green LED, 3 mm"
+   ],
+   "lid": [
+    "Lid",
+    "printed"
+   ],
+   "radio": [
+    "XIAO nRF52840 + LoRa",
+    "Wio-SX1262, 865 MHz"
+   ],
+   "driver": [
+    "Driver board",
+    "soldered by hand"
+   ],
+   "cable_bar": [
+    "Cable bar",
+    "printed, holds both leads"
+   ],
+   "pack": [
+    "Battery pack shell",
+    "printed, with its latch"
+   ],
+   "charger": [
+    "Charger board",
+    "TP4056, USB-C"
+   ],
+   "cell": [
+    "LiPo cell 103450",
+    "1800 mAh, protected"
+   ],
+   "cover": [
+    "Pack cover",
+    "printed"
+   ],
+   "case": [
+    "Case",
+    "printed"
+   ],
+   "relay": [
+    "Relay, in mains box",
+    "PLC-RSC-5DC/21"
+   ],
+   "clamp": [
+    "Clamp, in the mains box",
+    "SCT-013-005"
+   ]
+  },
+  "shift": {
+   "light": [
+    -22,
+    0,
+    0
+   ]
+  }
+ }
+}

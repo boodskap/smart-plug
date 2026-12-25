@@ -1,0 +1,7 @@
+partdown 3
+part "Mains cables" {
+  bought
+  mass 50 g
+  supply = tube(along: [[138 mm, -36 mm, -125 mm], [138 mm, -36 mm, -50 mm]], d: 11 mm, bend: 4 mm)
+  load = tube(along: [[384 mm, -36 mm, 108 mm], [434 mm, -36 mm, 108 mm]], d: 28 mm, bend: 4 mm)
+}

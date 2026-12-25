@@ -1,0 +1,6 @@
+partdown 3
+part "USB cable" {
+  bought
+  mass 50 g
+  lead = tube(along: [[74.4 mm, -17.4 mm, 86 mm], [74.4 mm, -17.4 mm, 100 mm], [116 mm, -17.4 mm, 100 mm], [116 mm, -17.4 mm, -62 mm], [82 mm, -17.4 mm, -62 mm]], d: 4.2 mm, bend: 6 mm)
+}

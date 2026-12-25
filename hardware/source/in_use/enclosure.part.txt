@@ -1,0 +1,10 @@
+partdown 3
+part "Mains enclosure" {
+  bought
+  mass 50 g
+  // rough: outline of a deep surface box, with its cover and front left out
+  sketch plan on xz { outline = rect(175 mm, 232 mm, center: [302.5 mm, 51 mm], corner: 6 mm) }
+  body = extrude(plan, 110 mm)
+  sketch inside_plan on xz(3 mm) { inside = rect(169 mm, 226 mm, center: [302.5 mm, 51 mm], corner: 4 mm) }
+  inside = cut(inside_plan, depth: 120 mm, from: 0 - 120 mm)
+}

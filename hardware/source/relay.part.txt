@@ -1,0 +1,13 @@
+partdown 3
+part "Relay module" {
+  bought
+  designation "Phoenix Contact PLC-RSC-5DC/21, article 1119897, on a DIN rail in the mains enclosure"
+  mass 40 g
+  color "#8f979b"
+  // rough: outline only, from the stated 6.2 × 80 × 94 mm. It lies on its side here.
+  sketch plan on xy { outline = polygon([[-40 mm, 0], [40 mm, 0], [40 mm, 40 mm], [28 mm, 62 mm], [28 mm, 94 mm], [-20 mm, 94 mm], [-28 mm, 62 mm], [-40 mm, 40 mm]], corner: 2 mm) }
+  body = extrude(plan, 6.2 mm)
+  sketch rail_plan on body.top { rail = rect(35.4 mm, 7 mm, center: [0, 3 mm]) }
+  rail_gap = cut(rail_plan, depth: 6.2 mm)
+  frame foot = place(body.bottom, at: [0, 0])
+}

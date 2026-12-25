@@ -1,0 +1,9 @@
+partdown 3
+part "Breaker box" {
+  bought
+  mass 200 g
+  sketch plan on xz { outline = rect(74 mm, 178 mm, center: [163 mm, 39 mm], corner: 5 mm) }
+  body = extrude(plan, 56 mm)
+  sketch inside_plan on xz(3 mm) { inside = rect(68 mm, 172 mm, center: [163 mm, 39 mm], corner: 3 mm) }
+  inside = cut(inside_plan, depth: 70 mm, from: 0 - 70 mm)
+}

@@ -1,0 +1,9 @@
+partdown 3
+part "Socket outlet" {
+  bought
+  mass 50 g
+  sketch plan on xz { outline = rect(86 mm, 86 mm, center: [473 mm, 108 mm], corner: 5 mm) }
+  body = extrude(plan, 46 mm)
+  sketch holes_plan on xz(46 mm) { holes = repeat(circle(d: 6 mm), at: [[463.5 mm, 100 mm], [482.5 mm, 100 mm]]) + circle(d: 8 mm, center: [473 mm, 121 mm]) }
+  holes = cut(holes_plan, depth: 10 mm, from: 0 mm)
+}

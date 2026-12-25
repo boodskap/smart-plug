@@ -1,0 +1,115 @@
+{
+ "model": "in_use.json",
+ "out": "out",
+ "hide": [
+  "toggles"
+ ],
+ "looks": {
+  "pack": "blue",
+  "cover": "blue",
+  "cell": "lipo",
+  "charger": "board",
+  "radio": "xiao_radio",
+  "driver": "pcb",
+  "cable_bar": "teal",
+  "button": "red",
+  "light": "green",
+  "plug": "grey",
+  "enclosure": "frame", "breaker_box": "frame",
+  "rail": "steel",
+  "glands": "grey",
+  "socket": "white",
+  "usb_charger": "white",
+  "relay": "#6f8791",
+  "clamp": "#2f6fb0",
+  "breakers": "connector",
+  "coil_lead": "dark",
+  "clamp_lead": "dark",
+  "usb_lead": "dark",
+  "live": "red",
+  "neutral": "#2a62b8",
+  "earth": "green",
+  "mains_cables": "grey"
+ },
+ "cutaway": {
+  "cut": [
+   "case",
+   "lid",
+   "pack",
+   "cover"
+  ],
+  "plane": {
+   "axis": "y",
+   "at": -14.5,
+   "remove": "-"
+  },
+  "view": [
+   -0.12,
+   -1,
+   0.2
+  ],
+  "scene": [
+   {
+    "name": "wall",
+    "box": [
+     570,
+     8,
+     330
+    ],
+    "at": [
+     250,
+     4,
+     30
+    ],
+    "look": "wall"
+   }
+  ],
+  "labels": {
+   "cell": [
+    "LiPo battery pack",
+    "keeps the radio going",
+    "l"
+   ],
+   "radio": [
+    "XIAO + LoRa radio",
+    "takes the orders",
+    "l"
+   ],
+   "driver": [
+    "Driver board",
+    "5 V only",
+    "l"
+   ],
+   "usb_charger": [
+    "USB charger",
+    "feeds the relay's coil",
+    "l"
+   ],
+   "relay": [
+    "Relay module",
+    "5 V coil, isolated",
+    "r"
+   ],
+   "clamp": [
+    "Current clamp",
+    "on an insulated wire",
+    "r"
+   ],
+   "breakers": [
+    "Breaker, 2 poles",
+    "4 A, in its own box",
+    "r"
+   ],
+   "enclosure": [
+    "Relay enclosure",
+    "bought, electrician only",
+    "r"
+   ],
+   "socket": [
+    "Socket outlet",
+    "up to 2 A",
+    "r"
+   ]
+  }
+ }
+}

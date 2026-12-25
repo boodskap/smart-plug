@@ -1,0 +1,7 @@
+partdown 3
+part "Phone charger" {
+  bought
+  mass 50 g
+  sketch plan on xz { outline = rect(46 mm, 50 mm, center: [60 mm, -62 mm], corner: 5 mm) }
+  body = extrude(plan, 34 mm)
+}

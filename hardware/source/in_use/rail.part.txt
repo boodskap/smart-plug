@@ -1,0 +1,7 @@
+partdown 3
+part "DIN rail" {
+  bought
+  mass 50 g
+  sketch plan on xz(3 mm) { rail = rect(155 mm, 35 mm, center: [302.5 mm, 55 mm]) }
+  body = extrude(plan, 2 mm)
+}

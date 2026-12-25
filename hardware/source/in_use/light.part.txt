@@ -1,0 +1,14 @@
+partdown 3
+part "Light" {
+  bought
+  designation "LED 3 mm, green, with a 1 kohm resistor in its lead"
+  mass 0.3 g
+  color "#4bb35f"
+  // The collar stays under the lid and the dome comes through it
+  sketch collar_plan on xy { collar = circle(d: 3.8 mm) }
+  collar = extrude(collar_plan, 1 mm, down: true)
+  sketch dome_plan on xy { dome = circle(d: 3 mm) }
+  dome = extrude(dome_plan, 3 mm)
+  tip = fillet(edges(dome.top), 1.2 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

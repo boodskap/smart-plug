@@ -1,0 +1,14 @@
+partdown 3
+part "Current clamp" {
+  bought
+  designation "SCT-013 split-core current clamp, 1 V output"
+  mass 50 g
+  color "#2c5fa3"
+  // rough: outline only, from the sellers' stated 13 mm opening and about 57 × 32 × 22 mm body
+  sketch plan on xy { outline = rect(32 mm, 57 mm, corner: 4 mm) - rect(13 mm, 13 mm, center: [0, 12 mm], corner: 3 mm) }
+  body = extrude(plan, 22 mm)
+  soft = chamfer(edges(body.top + body.bottom, body.sides), 0.8 mm)
+  sketch gland_plan on body.front { gland = circle(d: 7 mm, center: [0, 11 mm]) }
+  gland = extrude(gland_plan, 6 mm)
+  frame foot = place(body.bottom, at: [0, 0])
+}

@@ -1,0 +1,13 @@
+partdown 3
+part "Cable glands" {
+  bought
+  mass 50 g
+  sketch left_plan on yz(203 mm) { glands = repeat(circle(d: 9.5 mm), at: [[-8 mm, 150 mm], [-8 mm, 139 mm]]) }
+  left = extrude(left_plan, 12 mm)
+  sketch right_plan on yz(390 mm) { gland = circle(d: 32 mm, center: [-36 mm, 108 mm]) }
+  right = extrude(right_plan, 14 mm)
+  sketch under_plan on xy(-50 mm) { gland = circle(d: 22 mm, center: [138 mm, -36 mm]) }
+  under = extrude(under_plan, 14 mm, down: true)
+  sketch joint_plan on yz(199 mm) { gland = rect(24 mm, 50 mm, center: [-36 mm, -22 mm], corner: 10 mm) }
+  joint_piece = extrude(joint_plan, 17 mm)
+}

@@ -1,0 +1,6 @@
+partdown 3
+part "Relay lead" {
+  bought
+  mass 50 g
+  lead = tube(along: [[29 mm, -8 mm, 86 mm], [29 mm, -8 mm, 150 mm], [218 mm, -8 mm, 150 mm], [218 mm, -20 mm, 150 mm], [243 mm, -20 mm, 150 mm], [243 mm, -60 mm, 114 mm], [243 mm, -60 mm, 94 mm]], d: 6 mm, bend: 6 mm)
+}
