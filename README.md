@@ -57,7 +57,7 @@ The enclosures are drawn open only to show what is in them. Opening them is an e
 | The program hangs | The part that drives the coil also feeds a watchdog. If it stops, the chip restarts after two minutes, with the load off |
 | The receiver or the radio fails | Off after 15 minutes if it was switched on by radio, and at the latest after `max_run_min` |
 | Too much current | Off, and `alarm` is reported until somebody switches it on again or presses the button |
-| The clamp's lead or its circuit breaks | Off, because it could not see an overload any more. `alarm` and `sensor_fault` are reported |
+| The clamp's lead or its circuit breaks, or the D0 pin was not cut | Off, because it could not see an overload any more. `alarm` and `sensor_fault` are reported |
 | Somebody presses the button while an order is on its way | The button wins |
 | **The relay's contacts stick** | **It can't switch off.** It reports `sensor_fault` if it still feels current, but it does not notice loads under about 9 W. That is what the breaker and the plug are for |
 | **The clamp is not closed around the wire** | **It is not noticed.** It looks like a socket with nothing plugged in |
@@ -146,6 +146,13 @@ Also as a [PDF to print](docs/wiring_diagram.pdf).
 | Clamp's lead, plug cut off | One core to the middle point, the other through 1 kΩ to D0, either way round |
 | 100 nF capacitor, and 1 MΩ | Each between D0 and GND. The 1 MΩ makes a broken clamp lead show up as a fault |
 
+> [!IMPORTANT]
+> **Cut the XIAO's D0 pin before you plug the two boards together.** The radio board has a 10 kΩ resistor from D0 to 3V3 and a small button from D0 to GND, and they would spoil the clamp's signal.
+>
+> 1. D0 is the first pin on the left with the USB socket at the top. Cut it flush with its black strip, so that it can't enter the radio board. If the pin strip isn't soldered yet, pull that one pin out of it instead.
+> 2. Solder the wire for D0 to the XIAO itself.
+> 3. Plug the boards together, with no battery, no USB and nothing else on D0. A meter **must not show about 10 kΩ between D0 and 3V3.** If it does, the pin still touches.
+
 The radio board uses D1 to D5 and D8 to D10, so leave those free. The BAT pads are under the XIAO: solder that lead before the radio board covers them. The usual BC337 has its legs in the order collector, base, emitter, seen with the flat side toward you and the legs down. Check your maker's sheet. Some clamps have a jack with three contacts: find the two that show a resistance on a meter.
 
 ### The mains side, for the electrician
@@ -185,7 +192,7 @@ The program loads from the Arduino IDE over USB-C. **Fit the antenna before you 
 
 Finish all soldering before the battery goes in.
 
-1. Build the driver board: transistor, fuse, diode, resistors, capacitors and the two terminals.
+1. Cut the XIAO's D0 pin and do the meter check, as described under [Wiring](#our-side-5-v). Then build the driver board: transistor, fuse, diode, resistors, capacitors and the two terminals, and wire it to the XIAO.
 2. Glue the spring half of the contacts into the case's tower, with its wires led out through the opening.
 3. Wire the pack: cell red to B+, black to B−, OUT+ and OUT− to the flat half of the contacts. If you change the cell's plug, do one wire at a time, keep the bare ends apart, and do not solder onto the cell itself.
 4. **Check with a meter that plus meets plus, and that the magnets attract, before you glue the pack's contacts.** Let this half find its place on the other one, and then glue it. Screw on the pack's cover, and charge the pack through its own USB-C socket until its light shows that it is full.
@@ -201,7 +208,7 @@ Two screws through the back, behind the pack, hold it on the wall. Keep it indoo
 
 Connect the clamp, closed around nothing. Connect the relay module's A1 and A2 on the table. **Nothing is connected to 11, 12 and 14 except a meter that beeps.** Without a relay module, an LED with a 1 kΩ resistor can stand in for its coil.
 
-1. Plug in the charger. The green light and the relay's own light stay off, and the meter is silent between 11 and 14.
+1. Plug in the charger. The green light and the relay's own light stay off, and the meter is silent between 11 and 14. The receiver must **not** show `sensor_fault`. If it does, check the D0 pin and the clamp's lead.
 2. Press the button. Both lights come on, and the meter beeps. Press again: all off.
 3. Switch on, and pull the charger. The relay lets go at once. Plug it in again: it must **stay off**.
 4. Switch on, and press the XIAO's reset: off, and it stays off.

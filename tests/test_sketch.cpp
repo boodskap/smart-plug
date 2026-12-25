@@ -17,13 +17,14 @@ FakeLorawan lorawan = {true};
 uint64_t fakeFile = 0;
 
 static float loadAmps = 0;      // what the load takes when it has power
+static int brokenReads = 4095;
 static bool welded = false, clampOk = true, pressed = false, coil = false;
 void digitalWrite(uint8_t pin, uint8_t level) { if (pin == PIN_COIL) coil = level == HIGH; }
 int digitalRead(uint8_t) { return pressed ? LOW : HIGH; }
 static bool charger() { return fakePower.USBREGSTATUS & 1; }
 static bool lamp() { return welded || (coil && charger()); }  // the coil's supply comes from the charger
 int analogRead(uint8_t) {
-  if (!clampOk) return 4095;
+  if (!clampOk) return brokenReads;
   const double amps = lamp() ? loadAmps * sqrt(2.0) * sin(2 * M_PI * 50 * fakeMs / 1024.0) : 0;
   const double mv = 1500 + amps / 5 * 1000 + rand() % 3 - 1;
   return static_cast<int>(fmin(fmax(mv / 3000 * 4096, 0), 4095));
@@ -251,14 +252,21 @@ int main() {
   CHECK(last(sensorlink::kSensorFault) == 1 && last(sensorlink::kPower) == -1);
   clampOk = true; run(12000);
   CHECK(last(sensorlink::kSensorFault) == 0);
-  // It can't see an overload then, so it does not stay on
-  press(); run(500);
-  CHECK(lamp());
-  clampOk = false; run(12000);
-  CHECK(!coil && last(sensorlink::kAlarm) == 1 && last(sensorlink::kSensorFault) == 1);
-  clampOk = true;
-  press(); run(12000);
-  CHECK(!coil && last(sensorlink::kAlarm) == 0 && last(sensorlink::kSensorFault) == 0);
+  // It can't see an overload then, so it does not stay on. The 1 Mohm pulls a broken lead to 0 V.
+  // With the radio board's 10 kohm to 3V3 still on D0 (its pin was not cut), D0 sits near 3 V with
+  // the clamp and at 3.27 V, which is over the converter's range, without it.
+  for (int reads : {0, static_cast<int>(3000 / 3300.0 * 4096), 4095}) {
+    brokenReads = reads;
+    press(); run(500);
+    CHECK(lamp());
+    clampOk = false; run(12000);
+    CHECK(!coil && last(sensorlink::kAlarm) == 1 && last(sensorlink::kSensorFault) == 1 && last(sensorlink::kPower) == -1);
+    press(); press(); run(12000);
+    CHECK(!coil && last(sensorlink::kAlarm) == 1 && last(sensorlink::kSensorFault) == 1);
+    clampOk = true;
+    press(); run(12000);
+    CHECK(!coil && last(sensorlink::kAlarm) == 0 && last(sensorlink::kSensorFault) == 0);
+  }
 
   // Small loads: 5 W counts as nothing, 12 W does not
   press();

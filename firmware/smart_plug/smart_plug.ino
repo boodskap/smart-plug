@@ -12,6 +12,7 @@
 #include "sensor_node.h"
 #include "switch_logic.h"
 
+// D0's pin is cut, so that it does not reach the radio board, which has 10 kohm from D0 to 3V3.
 constexpr uint8_t PIN_CLAMP = D0;
 constexpr uint8_t PIN_COIL = D6;    // HIGH switches the relay on, through a transistor
 constexpr uint8_t PIN_BUTTON = D7;  // to GND
