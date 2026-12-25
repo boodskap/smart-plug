@@ -124,7 +124,7 @@ PETG or ASA, 0.2 mm layers. Nothing needs supports, and the files already lie th
 
 [`smart_plug_plate.3mf`](hardware/smart_plug_plate.3mf) holds all six together, set to PETG, and [`smart_plug.step`](hardware/smart_plug.step) is for changing them in a CAD program. The pack is the same as in our other indoor sensors. **Do not print anything for the mains side.** Printing the parts is a good job for interns.
 
-**Use only this set, from 25 December 2026, 18:00 UTC or later.** In older sets the pack's cover could not be screwed on properly, and the case was weaker. The new lid has its button on the right and the turning bar left of the middle, as in the pictures above. Parts from an old and a new set do not fit together.
+**Use only this set, from 25 December 2026, 17:50 UTC (23:20 in India) or later.** In older sets the pack's cover could not be screwed on properly, and the case was weaker. The new lid has its button on the right and the turning bar left of the middle, as in the pictures above. Parts from an old and a new set do not fit together.
 
 ### Will it hold?
 
