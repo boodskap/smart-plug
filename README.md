@@ -13,11 +13,16 @@ The printed unit is 85 × 101 × 24 mm, and 30 mm at the bar that holds the batt
 ![The board with the radio boards on it](docs/images/pcb_assembled.png)
 
 > [!CAUTION]
-> **This is an uncertified proof of concept that controls 230 V. Mains voltage can kill.** The program compiles and its logic is tested on a computer. Nothing has been printed, wired or run on real parts yet, and nobody has tested it for electrical safety.
+> **This is an uncertified proof of concept that controls 230 V. Mains voltage can kill.** Nobody has tested it for electrical safety.
 >
 > - **No mains wire ever goes into the printed case.** Mains stays in bought, rated, closed enclosures.
 > - **A licensed electrician does all the mains work,** and checks the whole installation before it is used. **Interns don't work on the mains side.** Neither do students or anyone else without that licence, not even to have a look.
 > - **"Off" does not mean safe to touch.** Relay contacts can stick. Pull the load's plug before you work on it.
+
+> [!NOTE]
+> This is an open-source prototype, shared for you to build, learn from and improve. The programs are tested on a computer, and trying them on real boards is the next step. Please review the design for your own needs and use it at your own discretion. If you build one, we'd love to hear how it goes.
+>
+> **This product works with mains power or safety. Have a qualified person check it before use, and don't rely on it as your only protection.**
 
 ## What may be plugged in
 
