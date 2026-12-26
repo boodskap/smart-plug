@@ -207,6 +207,8 @@ This board replaces the driver board and the wires on our 5 V side. The radio bo
 > [!IMPORTANT]
 > This board has been designed and checked on a computer only. Nobody has made or tested one. Have someone qualified review it before you order it.
 
+**Try its shape on paper first.** Print the [paper template](hardware/pcb/fabrication/smart_plug_paper_template.pdf) on A4 at 100 % ("Actual size"), check its rulers, stick it on card, cut it out and lay it in the printed case. It shows the outline, the screw holes and the height, not the circuit.
+
 In [`hardware/pcb`](hardware/pcb): the KiCad 9 project, and in [`fabrication`](hardware/pcb/fabrication) the files to order it, the [schematic](hardware/pcb/fabrication/smart_plug_schematic.pdf), an [assembly drawing](hardware/pcb/fabrication/smart_plug_assembly_drawing.pdf) and the parts list.
 
 The parts list has everything on the board. You also need the matching plugs with wires (JST PH 2-pin, JST XH 3-pin and 4-pin) and three M2 × 5 mm screws.
