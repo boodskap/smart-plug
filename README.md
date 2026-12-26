@@ -8,6 +8,10 @@ A socket that you switch on and off over LoRa radio, from your home receiver's w
 
 The printed unit is 85 × 101 × 24 mm, and 30 mm at the bar that holds the battery pack in. Its three cables are not drawn here.
 
+![Top and bottom of the circuit board](docs/images/pcb.png)
+
+![The board with the radio boards on it](docs/images/pcb_assembled.png)
+
 > [!CAUTION]
 > **This is an uncertified proof of concept that controls 230 V. Mains voltage can kill.** The program compiles and its logic is tested on a computer. Nothing has been printed, wired or run on real parts yet, and nobody has tested it for electrical safety.
 >
@@ -196,9 +200,7 @@ The radio board uses D1 to D5 and D8 to D10, so leave those free. The BAT pads a
 
 ## Circuit board
 
-![Top and bottom of the circuit board](docs/images/pcb.png)
-
-![The board with the radio boards on it](docs/images/pcb_assembled.png)
+The pictures of the board are [at the top of this page](#smart-plug).
 
 This board replaces the driver board and the wires on our 5 V side. The radio boards are the same bought ones, and the program does not change. **There is no mains voltage on it, and none may ever be brought to it.** The mains side stays as described above.
 
